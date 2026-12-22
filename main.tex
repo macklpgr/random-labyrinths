@@ -1,0 +1,275 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=23mm,right=23mm,top=23mm,bottom=23mm,headheight=16pt,headsep=17pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{microtype,amsmath,amssymb,amsthm,graphicx,xcolor,hyperref}
+\definecolor{ink}{HTML}{242424}
+\definecolor{sub}{HTML}{494949}
+\hypersetup{colorlinks=true,allcolors=ink,pdftitle={Crossings in random labyrinths},pdfauthor={Mack Grenfell}}
+\pagestyle{myheadings}
+\markright{\small\color{sub}\sffamily Crossings in random labyrinths\hfill Preprint\qquad}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.065}
+\setlength{\emergencystretch}{1em}
+\newcommand{\page}[2]{\newpage{\color{ink}\large\bfseries #1\quad #2\par}\smallskip}
+\newcommand{\lead}[1]{\textbf{#1.}\enspace}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\conn}{\longleftrightarrow}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\newcommand{\refitem}[2]{\par\noindent\hangindent=3em\makebox[3em][l]{[#1]}#2}
+\begin{document}
+\raggedbottom
+\thispagestyle{plain}
+{\fontsize{24}{27}\selectfont\bfseries Crossings in random labyrinths\par}
+{\large\color{ink}Positive density of junctions among arbitrary random pairings\par}
+{\small\color{sub}Mack Grenfell\hfill 22 December 2026\par}
+
+At each site of $\ZZ^d$, $d\ge2$, independently join all $2d$ incident half-edges with probability $p$. Otherwise put a perfect matching on them, sampled independently from a common law $\pi$. A path can turn from one edge to another only within a single local block. In two dimensions there are four possible states.
+\begin{center}
+\includegraphics[width=.96\linewidth]{states.pdf}
+\end{center}
+We call an all-joined site a \emph{junction}. The two turns can have different probabilities. The straight state lets the paths cross without joining. There is no symmetry assumption on $\pi$, and it may be deterministic.
+
+\lead{Theorem 1} Let $\theta(p)$ be the probability that some edge incident to the origin belongs to an infinite component. For every matching law and $0<p\le1$,
+\[
+                         \boxed{\quad\theta(p)\ \ge\ 1-\sqrt{1-p}\quad}.
+\]
+In particular the infimum of the percolating parameters is zero. In dimension two the all-straight law percolates at zero, while the two equiprobable turns without straight paths do not, by the classical bond percolation argument recalled in [2].
+
+\lead{Theorem 2} Fix $p>0$ and $a>0$. Let $M_n$ be the maximum number of edge-disjoint allowed paths across $[0,\lfloor an\rfloor]\times[0,n]^{d-1}$ between its two first-coordinate faces, using only edges of this box. For suitable $c,C>0$ depending on $p,\pi,d,a$,
+\[
+               \PP_p(M_n<c n^{d-1})\ \le\ C\exp(-c n^{d-1})
+\]
+for all sufficiently large $n$. In particular, in a square, deleting fewer than $cn$ edges typically leaves a crossing. The paths can share sites.
+
+\lead{Scope} Theorem 1 concerns the perfect matchings in the model of Grimmett, Menshikov and Volkov [1]. Their more general scatterers can reverse a ray along its incoming edge. Such reversals destroy the parity argument. No claim is made about the unfused Lorentz mirror conjecture. Theorem 1 has a separate two-page proof. The longer argument for Theorem 2 adapts the strategy of Contreras, Martineau and Tassion [6] to local states without positive association.
+
+{\small\color{sub}Working manuscript for independent checking. The model is a reconstruction. Priority and correctness have not been certified.\par}
+
+\page{1}{Parity and a decision tree}
+Write $B_n(x)=x+[-n,n]^d$ on the lattice, $B_n=B_n(0)$ and $S_n$ for the inner vertex boundary. Form a graph by splitting each site into its local blocks and retaining each lattice edge between its assigned blocks. Within a domain keep only the lattice edges with both endpoints there. Paths may revisit a projected site through different blocks. Two sets of sites are connected if the projection of one component meets both. Two connections meeting the same site need not concatenate.
+
+Put $f_n(p)=\PP_p(0\conn S_n)$, where any initial block is allowed, $f_0=1$, and $H_n=\sum_{j=0}^{n-1}f_j$. The event uses only states strictly inside $B_n$, by stopping at first exit to $S_n$. Local finiteness gives $f_n\downarrow\theta$.
+
+\lead{The odd cut [2]} At $p=0$ use the cylinder $\ZZ\times(\ZZ/(2n+1)\ZZ)^{d-1}$. Each component is a cycle or a doubly infinite path. A cycle crosses the cut between layers 0 and 1 evenly. The cut has $(2n+1)^{d-1}$ edges, so at least one belongs to an infinite path. By translation invariance the particular edge from $0$ to $e_1$ has that property with probability at least $(2n+1)^{1-d}$. Up to first contact with $S_n$, the box has the same interior and incident edges as on the lattice. Adding junctions only joins blocks. Thus
+\begin{equation}\label{parity}
+                       f_n(p)\ge(2n+1)^{1-d}\qquad(n\ge1).
+\end{equation}
+
+\lead{Resampling} For any event $F$ preserved by adding junctions, fix all coordinates except $v$. Let $h$ be its indicator at the junction and $b$ its conditional average under a matching. Then $h\ge b$, and its conditional mean is $u=ph+(1-p)b$. Product differentiation and independent resampling give
+\[
+  \frac{d}{dp}\PP_p(F)=\sum_v\EE_p(h-b),\qquad
+  I_v:=\PP_p(F(\omega)\ne F(\omega^{(v)}))=2\EE_p[u(1-u)]
+               \le 2(1-p)\EE_p(h-b).
+\]
+We work with finite events, meaning that only finitely many sites are involved. The last inequality follows separately for $h=0$ and $h=1$.
+
+\lead{Exploration} Choose $k$ uniformly from $0,\ldots,n-1$. Trace all components incident to $S_k$ inside the box, treating the outer boundary as terminal half-edges. Start from every incident edge at the shell, query the state of each visited interior site when first needed, and keep track of its blocks separately. Every successful path meets this shell. This decides $F=\{0\conn S_n\}$. A queried site at radius $r$ has a route back to the shell, possibly of zero length. Its query probability is at most
+\[
+           \delta_v\le n^{-1}\sum_{k=0}^{n-1} f_{|r-k|}\le 2H_n/n.
+\]
+For $k=0$ the initial edges merely give the possible starting choices. They are never wired together in any connectivity test.
+
+\page{2}{A quantitative lower bound}
+The product decision-tree inequality [3] gives $2\Var_p({\bf1}_F)\le\sum_v\delta_v I_v$ with the resampling convention above. Indeed, run the algorithm on the original input and replace each queried value, in query order, by an independent copy in a second record. Given the past original answers and the algorithm's random choices, the record just before the next replacement has product law. Thus the expected number of changes of the indicator is $\sum_v\delta_v I_v$. Given the final transcript the record still has product law, while the original answer is determined. The probability that the answers differ is $2\Var_p({\bf1}_F)$.
+
+Combining this with the preceding page gives the differential inequality used in decision-tree proofs of sharpness [4],
+\begin{equation}\label{diff}
+           f'_n(p)\ \ge\ \frac{n f_n(p)(1-f_n(p))}{2(1-p)H_n(p)} .
+\end{equation}
+Fix $0<p<1$. If $\theta(p)=1$ there is nothing to prove. Otherwise $1-f_n(p)$ is bounded away from zero for large $n$. Integrating the logarithmic derivative of $f_n$ from 0 to $p$, using monotonicity and \eqref{parity}, gives
+\[
+ (d-1)\log(2n+1)\ \ge\ \log\frac{f_n(p)}{f_n(0)}
+        \ \ge\ \frac{pn(1-f_n(p))}{2H_n(p)} .
+\]
+Consequently $\log H_n(p)/\log n\to1$ at every $p>0$, including when $\theta(p)=1$.
+
+Choose $j_0$ with $f_{j_0}(p)<1$ and put $g_j(t)=-\log(1-f_j(t))$ for $j\ge j_0$, $0\le t\le p$. By \eqref{diff},
+\[
+ \frac1{\log n}\sum_{j=j_0}^n\frac{g'_j(t)}{j}
+ \ \ge\ \frac1{2(1-t)\log n}\sum_{j=j_0}^n\frac{f_j(t)}{H_j(t)}
+ \ \ge\ \frac{\log H_{n+1}(t)-\log H_{j_0}(t)}{2(1-t)\log n}.
+\]
+Integrate over $[0,p]$ and discard the nonnegative initial average after moving it to the right. The averages on the left at $p$ converge to $-\log(1-\theta(p))$ by harmonic averaging. Fatou's lemma on the right yields
+\[
+            -\log(1-\theta(p))\ge\int_0^p\frac{dt}{2(1-t)}
+                             =-\tfrac12\log(1-p).
+\]
+This proves Theorem 1. The case $p=1$ is immediate. \hfill$\square$
+
+\lead{Walk interpretation} Sample all matchings first. Almost surely every infinite matching path meets infinitely many independent junctions in each direction. Finite cycles avoiding junctions stay finite. Between junctions, a departing ray therefore arrives at another junction or returns to its start in finite time. An infinite component must contain infinitely many junctions, since each has finite degree. A walk choosing a uniform exit at each junction visits infinitely many sites almost surely on such a component. Indeed, every finite set of its junctions has a positive uniform chance of exit within some bounded number of choices. Existence holds almost surely by ergodicity.
+
+\page{3}{Two estimates for increasing events}
+For Theorem 2 fix a target $P\in(0,1)$ and a matching law. Parameters used below lie strictly between 0 and $P$ unless indicated. Couple levels by a uniform mark and a matching per site, independently. Increasing means preserved by changing any state to a junction. We follow [6, Sections 5--9], giving the details because different matchings can favour incompatible connections.
+
+\lead{Enlargement} For a finite increasing event $E$, let $E^{+s}$ be the union of its translates by $z\in B_s$. For fixed $0<u<v<1$ there is $\gamma>0$ such that, uniformly in $E$ for large $s$,
+\begin{equation}\label{boost}
+           \PP_u(E)\ge s^{-\gamma}
+              \quad\Longrightarrow\quad \PP_v(E^{+s})\ge1-s^{-\gamma}.
+\end{equation}
+Here and below radii are rounded down. Write $E_i=E^{+i}$, $a_i(t)=\PP_t(E_i)$. All events in this paragraph are evaluated at $t\in[u,v]$. Let $J_x(E_i)$ be the probability that the indicator varies over the supported states at $x$ when the other states are fixed. If $b_*>0$ is the smallest positive matching mass, the derivative formula gives $a_i'\ge b_*\sum_xJ_x(E_i)$. The product influence theorem [5, Theorem 2.3] bounds that sum below by
+\[
+         c\,a_i(1-a_i)\log(1/\max_x J_x(E_i)).
+\]
+All supported atoms have mass uniformly bounded below on $[u,v]$. Hence $|J_x(F)-J_x(G)|\le C\PP_t(F\triangle G)$ by conditioning off $x$.
+
+Set $h=\lfloor\sqrt{s}\rfloor$. For each $t$, all but $O(hs^{1/4})$ indices $h\le i\le s-h$ satisfy $a_{i+h}-a_{i-h}\le s^{-1/4}$ by telescoping. For such $i$ every translate of $E_i$ by $z\in B_h$ lies between $E_{i-h}$ and $E_{i+h}$. Thus its influences differ from those of $E_i$ by at most $Cs^{-1/4}$ at every site. Translating an influence maximiser gives either $\max J_x\le 2Cs^{-1/4}$ or $\sum J_x\ge c h s^{-1/4}$. In either case
+\[
+               \frac{d}{dt}\log\frac{a_i(t)}{1-a_i(t)}\ge c'\log s .
+\]
+If the conclusion fails and the premise holds, every log odds is finite throughout the interval. Average over $i$, using nonnegative derivatives for the exceptions, then integrate from $u$ to $v$. The gain is at least $\tfrac12c'(v-u)\log s$, but at most $2\gamma\log s$. Choose $\gamma$ small. In particular, by Theorem 1 applied at a smaller parameter and by taking the limit of finite arm events,
+\begin{equation}\label{hole}
+                    \PP_v(B_s\not\conn\infty)\le s^{-\gamma}.
+\end{equation}
+The union here is finite, so taking the decreasing limit commutes with that union.
+
+\page{4}{Changing measure and counting contacts}
+\lead{Distance to failure} For a decreasing finite event $D$ let $L_D$ be the fewest site changes needed to reach $D$, using supported states. For $u<v$,
+\begin{equation}\label{ham}
+         \PP_v(D)\le\exp\{-2(v-u)^2 b_*^2\,\EE_u L_D\}.
+\end{equation}
+Assume $D$ nonempty. Couple $X$ at level $u$ to $Y$ at level $v$ conditioned on $D$, one site at a time. Write $\nu$ for the conditional law of the next $Y$ given its past and $\mu_t$ for the one-site law at level $t$. If $\nu(s)\le\mu_u(s)$ for every matching $s$, match all its matching mass identically and send the surplus to the junction. This gives $X_i\le Y_i$ in the partial order with junction on top. Otherwise $\|\nu-\mu_v\|_{\rm TV}\ge(v-u)b_*$ and we couple arbitrarily. Always give $X_i$ law $\mu_u$ conditional on the joint past. By Pinsker's inequality each exceptional step costs at least $2(v-u)^2 b_*^2$ in conditional relative entropy. The sum of expected costs is $\log(1/\PP_v(D))$ by the chain rule. Replacing exceptional coordinates in $X$ by their $Y$ values puts it below $Y$, hence in $D$. This proves \eqref{ham}.
+
+\lead{Boundary clusters} Let $\A(r,n;x)$ mean that in $B_n(x)$ two different split-graph components both meet $B_r(x)$ and the outer sphere $S_n(x)$. Omit $x$ at the origin. Call $t$ regular if
+\begin{equation}\label{reg}
+                  \PP_t(\A(0,n))\le C_t n^{-1/2}\quad(n\ge1).
+\end{equation}
+Almost every $t$ is regular. To see this count the components meeting $S_m$ inside $B_m$, including isolated boundary blocks. Their number $K$ is at most $2d|S_m|$. Fusion never increases $K$. At a site shared by two such components it reduces $K$ by at least one. Differentiating its mean site by site gives
+\[
+  -\frac{d}{dt}\EE_t K\ \ge\
+     \sum_{x\in B_{\lfloor m/2\rfloor}}
+       \PP_t(x\text{ belongs to two components meeting }S_m\text{ in }B_m).
+\]
+Indeed the drop relative to the present random state is $1-t$ times the drop relative to a fresh matching. Each summand is at least $\PP_t(\A(0,2m))$, by restricting the two paths from $x$ to their first hits of $S_m$. Integration gives $\int_0^1\PP_t(\A(0,2m))\,dt\le C/m$. Markov's inequality and summability on dyadic $m$ give \eqref{reg} there. The event decreases with the outer radius, giving all $n$.
+
+\lead{Simultaneous arms} For fixed $t>0$, let $\rho_t$ be the infimum over $x,y$ of the probability both touch infinite components. This is positive. At large separations it follows by approximating each infinite arm by a finite one and using independence and Theorem 1. For finitely many remaining displacements, forcing junctions along a fixed path joins the sites while preserving an existing arm. This costs at most a fixed positive factor in probability.
+
+\page{5}{From a shared site to a small box}
+Define $T_t(r,m)$ to be the minimum, over $x,y\in B_r$, of the probability of an allowed connection between them within $B_m$. For regular $t$ and $1\le r\le m\le n/2$,
+\begin{equation}\label{contact}
+ \PP_t(\A(r,n))\, T_t(r,m) \ \le\ C_t r^{2d}m^{2d}n^{-1/2}.
+\end{equation}
+Fix two half-edges at sites $x,y\in B_r$ as candidate starting ports. Explore their full components $U,V$ in $B_n$, querying only sites they visit. Condition on a transcript with distinct components both hitting $S_n$. All unvisited sites still have independent original states. Redraw visited sites independently for a comparison sample, keeping all unvisited sites. This sample has the original product law conditional on the transcript.
+
+With probability at least $T_t(r,m)$ the comparison sample connects $x$ to $y$ in $B_m$. If the projections of $U,V$ already meet in $B_m$, there is a contact there. Otherwise take the portion of that comparison path between its last visit to $U$ before its first visit to $V$ and that visit to $V$, using projected sites. All internal sites retain their states. Making just the first endpoint a junction in the original configuration attaches this segment to $U$. It cannot merge $U$ with $V$, since no block there belonged to $V$. Thus there is now a contact with $V$ at the other endpoint. This also works for a single edge.
+
+Consequently a successful comparison implies, in the original configuration, a contact in $B_m$ either already or after forcing one specified site there, taking a union over the possible sites. Forcing any fixed site costs at most $1/t$ in probability. A contact at $z\in B_m$ between two boundary clusters implies $\A(0,\lfloor n/2\rfloor;z)$. Summing over both endpoints of the segment and the initial ports proves \eqref{contact}. No positive association is used.
+
+\lead{Iteration} For each regular $t$ there is $\chi\in(0,1)$ such that for all large $n$
+\begin{equation}\label{zone}
+     \PP_t(\A(\exp((\log n)^\chi),n))\le n^{-1/4}.
+\end{equation}
+Indeed if $\PP_t(\A(r,n))\le n^{-1/4}$, put $R=\lfloor r^{1+\eta}\rfloor\le n/4$ for small fixed $\eta<\min(\gamma,1/4)$ from \eqref{hole}. Then $T_t(R,2n)\ge\rho_t/2$ for large $r$. Join two sites of $B_R$ by $O(r^\eta)$ lattice waypoints spaced at most $r/3$ apart. Use the infinite arms from the endpoints on the event that both exist. Also require an infinite arm from some site within $r/4$ of each intermediate waypoint. Consecutive arms start within $B_r$ of the earlier waypoint. Unless $\A(r,n)$ occurs there, their initial segments to its outer sphere are connected in its box. The total error is $O(r^\eta(r^{-\gamma}+n^{-1/4}))$, proving the bound.
+
+\page{6}{Joining a short chain of connections}
+To finish \eqref{zone}, choose $D=100d$ and large fixed $r_0$. Start at $n_0$ sufficiently large for \eqref{contact} with $r=m=r_0$ to give the initial estimate. The minimum there is positive by forcing junctions. Iterate $r_{i+1}=\lfloor r_i^{1+\eta}\rfloor$, $n_{i+1}=n_i^D$. Apply \eqref{contact} at $(r_{i+1},2n_i,n_{i+1})$ and the preceding bound to obtain
+\[
+        \PP_t(\A(r_{i+1},n_{i+1}))\le C_t n_i^{4d}n_{i+1}^{-1/2}
+                                     \le n_{i+1}^{-1/4}.
+\]
+The estimates are uniform in the starting $n_0$ above the fixed minimum. For arbitrary large integer $n$, iterate backwards by taking the integer part of the $D$th root until the next root is below that minimum, then run forwards using these intermediate integers. Each next size lies between $n_i^D$ and $(n_i+1)^D$, so the bounds still hold. As $\log r_i$ grows by a factor at least $1+\eta/2$, any $0<\chi<\log(1+\eta/2)/\log D$ works.
+
+\lead{Chain estimate} Fix $0<u<v<1$ with $v$ regular, and $K>0$. Suppose $x_0,\ldots,x_\ell$ are in $B_{n/2}$ with $\ell\le(\log n)^K$. Suppose each consecutive pair connects at level $u$ in $B_{3n/4}$ with probability at least $(\log n)^{-K}$. Then at level $v$ the endpoints connect within $B_n$ with probability at least $\rho_v-o(1)$, uniformly. More precisely, except on an event of probability $o(1)$, a component connects a small box at each end. We detail the form used later.
+
+Use $\chi$ from \eqref{zone} for $v$ and set
+\[
+   b=\lfloor\exp((\log n)^{\chi/2})\rfloor,\qquad
+   s=\lfloor\exp((\log n)^{\chi^2/4})\rfloor.
+\]
+Both dominate every fixed power of $\log n$. For each waypoint require an infinite arm from $B_s(x_i)$, using \eqref{hole}. Exclude at every waypoint the events $\A(s,b;x_i)$ and $\A(5b,\lfloor n/5\rfloor;x_i)$ using \eqref{zone}. For each step longer than $3b$ in sup norm, \eqref{boost} gives a connection in $B_{3n/4+s}$ between the two $s$-boxes with failure probability at most $s^{-\gamma}$, with $\gamma$ for $(u,v)$. All errors summed are $o(1)$.
+
+Use one fixed arm per waypoint for both adjoining links. Each long connection exits both $b$-boxes, so joins the two chosen arms there. For a shorter step both arms start in the first $5b$-box and join inside its $n/5$-box. The same tests attach infinite arms from the exact endpoints whenever both exist. In fact the argument only uses the chosen arms up to distance $\lfloor n/4\rfloor$ from their own centres. Indeed $\lfloor n/4\rfloor-3b>\lfloor n/5\rfloor$ for large $n$. They can be replaced by any such finite arms. All joining paths lie in $B_n$.
+
+\page{7}{A scale at which connections become unlikely}
+Choose fixed levels $0<u<t<v<w<z<P$, with $t,v,z$ regular. Let $0<\lambda<\rho_t/2$. Our goal is an unbounded sequence of $n$ with
+\begin{equation}\label{goal}
+           T_w(\lfloor n/(\log n)^4\rfloor,n)\ge c_0>0.
+\end{equation}
+If the same bound holds at $t$ with $\lambda$ for infinitely many $n$, we are done. Otherwise, for every sufficiently large $n$ define
+\[
+     k(n)=\min\{r\ge1:T_t(r,n)<\lambda\}\le n/(\log n)^4 .
+\]
+By \eqref{zone}, two infinite arms starting in its inner box are connected in $B_n$ except with probability at most $n^{-1/4}$. Thus $k(n)$ dominates every fixed power of $\log n$.
+
+\lead{Many separate trials} Put $k=k(n)$ and select $x,y\in B_k$ witnessing the failure. Make a deterministic graph on $B_k$, joining two sites if their level-$u$ connection probability in $B_{\lfloor n/2\rfloor}$ is at least $(\log n)^{-10}$. This includes nearest neighbours by the single edge between them. By the chain estimate with $K=10$ at levels $u,t$, the graph distance from $x$ to $y$ exceeds $(\log n)^{10}$. Take $J=\lceil(\log n)^3\rceil$ alternating sites along a shortest path. No two of these sites are adjacent in the deterministic graph, so their pairwise connection probabilities are less than $(\log n)^{-10}$.
+
+At level $u$ the expected number of these sites reaching $S_{\lfloor n/2\rfloor}$ is at least $J\theta(u)$. Choose one reaching component for each successful site. Deducting the expected number of connected pairs gives at least $J\theta(u)-J^2(\log n)^{-10}$ distinct components in expectation. To destroy all these arms, one must change a site of every such component, and one site touches at most $2d$ components. Apply \eqref{ham} to absence of a connection from $B_k$ to that sphere. We obtain
+\begin{equation}\label{dense}
+    \PP_v(B_k\not\conn S_{\lfloor n/2\rfloor})\le \exp(-c(\log n)^3).
+\end{equation}
+
+\lead{A smaller box for joining nearby sites} Put $m=\lfloor n/(\log n)^4\rfloor$. Infinitely often
+\[
+                  4 k(n)\le(\log n)^6\big(k(m)-1\big).
+\]
+Indeed, otherwise $k(n)/n$ would eventually be at least twice $k(m)/m$. Iterating down to a fixed finite range of large integers contradicts $k(n)/n\le1$. Along those scales $T_t(k(m)-1,m)\ge\lambda$. Between any two sites of $B_{4k}$ take a chain in that box with steps at most $k(m)-1$, using $O((\log n)^6)$ steps. Each link has probability at least $\lambda$ in the translate of $B_m$ about its initial site. Since $k\le m$, the chain estimate with ambient radius $12m$ at levels $t,v$ gives
+\begin{equation}\label{join}
+                             T_v(4k,12m)\ge\rho_v/2 .
+\end{equation}
+
+\page{8}{Merging boundary clusters in successive shells}
+Work on the scales just chosen, and set $R=\lfloor n/4\rfloor$. In $B_R$ explore at level $v$ all components meeting $S_R$. Query only the sites of those components. With probability $1-o(1)$ their projections come within $k$ of every point of $B_{2\lfloor n/16\rfloor}$. Indeed a translated arm in \eqref{dense} must hit $S_R$ before reaching the translated outer sphere. Use a union bound over $O(n^d)$ points. This density condition is determined by the exploration.
+
+Condition on such a transcript. Unvisited sites have independent original states. Each queried matching is promoted independently to a junction with probability $(w-v)/(1-v)$. No additional randomness is needed at a site already joined. We use disjoint shells to add some level-$w$ connections, keeping the full original explored components throughout.
+
+Put $l=\lfloor n/16\rfloor$. Partition radii from $2l$ down to $l$ into $L=\lceil(2d+2)\log_2 n\rceil$ layers of nearly equal integer thickness. Track groups of the original boundary components joined by the connections used so far. At radius $s$ count just groups with an original member reaching $B_s$. At the start there are at most $2d|S_R|$ groups. Consider the layer from $s$ to $r<s$. If at least two groups reach $B_r$, fix one such group $G$.
+
+On each sphere $S_j$, $r+13m<j<s-13m$, both $G$ and the other counted groups have representatives, since original members run to $S_R$. There are projected sites of the two classes within $4k$ of a common centre on $S_j$. Indeed the sphere is nearest-neighbour connected for $d\ge2$. Label each site there by a group within $k$ using density, prescribing the two representatives first. All such groups are counted at $s$. An adjacent change of class gives the claim, as does a shared representative.
+
+\lead{One trial} In the $12m$-box at this centre, sample fresh level-$v$ states at queried sites and retain unqueried states there at level $v$. This comparison is independent of earlier layers and has product law. By \eqref{join}, with probability at least $\rho_v/2$ a path joins the selected sites. Along it, take a segment from $G$ to another group with no queried interior site, or a shared site. All visited projections in this box are counted at $s$. The segment exists by taking consecutive queried visits with different classes. Its interior remains usable at level $w$. Actual junctions at the two endpoints suffice, with conditional probability at least $((w-v)/(1-v))^2$. A shared site needs only one junction. The fresh comparison states are independent of these promotions.
+
+Use radii spaced $26m$ apart. Freeze all groups, representatives and trial boxes at the start of the layer. Share the actual site states across trials, use independent auxiliary redraws, and record all successful mergers simultaneously at the end. Only independence within a fixed group's trials is needed. Conditional on the transcript and past layers, the trials for this fixed group use disjoint boxes and have independent randomness. Thus the probability it fails to merge is at most $\exp(-c n/(Lm))$. The same bound applies to each group reaching $B_r$. A union bound over groups and layers costs $O(L n^d)$, which still gives $o(1)$.
+
+\page{9}{From local connections to many crossings}
+After a successful layer, every group reaching the inner radius has merged with another counted group, unless at most one reaches that radius. Thus the new count is at most the maximum of one and half the previous count. In the nontrivial case each surviving group contains at least two previously counted groups, and those sets of constituents are disjoint. Only original members determine reach, so no new group enters the count. After $L$ layers all level-$v$ boundary components meeting $B_l$ are joined in $B_R$ at level $w$ with probability $1-o(1)$. Two sites in $B_l$ simultaneously have infinite level-$v$ arms with probability at least $\rho_v$. Restrict them to $B_R$. Hence $T_w(l,n)\ge\rho_v-o(1)$, proving \eqref{goal} on an unbounded sequence.
+
+\lead{Good sites on a coarse grid} Fix a large $n$ from \eqref{goal} and set $N=4n$, $h=N/4$. In the first two coordinate directions use grid spacing $h$. In each $B_N(x)$ centred at a grid site $x$, mark $x$ and its four grid neighbours. Use the radii $s,b$ of the chain estimate at level $z$ with ambient radius $N$. At each mark $y$ require an arm from $B_s(y)$ to $S_h(y)$ within $B_h(y)$. Select one such path by a common deterministic rule depending only on that box. Call $x$ good if these five paths exist and are all joined in $B_N(x)$ at level $z$.
+
+By \eqref{hole} the five arms exist with high probability. Connect the central mark to each neighbour by a chain with steps at most $\lfloor n/(\log n)^4\rfloor$. Each step then has probability at least $c_0$ within $B_{3N/4}(x)$ at level $w$. There are $O((\log N)^4)$ steps. The finite-arm conclusion of the chain estimate at levels $w,z$ shows the probability a site is bad is $o(1)$. The rule selects the identical split-graph path at a shared mark for every certificate using it, so adjacent good sites share a path. Good indicators are independent for collections with disjoint boxes.
+
+\lead{Robust planar crossing} Freeze a scale with bad probability $\eps$ sufficiently small. In a grid rectangle of comparable side lengths of order $q$, absence of a nearest-neighbour good left-right crossing implies a top-bottom path of bad sites using also diagonal steps. This deterministic square-grid duality follows by tracing the boundary of the good sites reachable from a virtual left column, taking the sites immediately on its far side. Loop-erase this path. Except with probability $Ce^{-cq}$ every such simple top-bottom grid path, before any deletions, has at least half its sites good. Indeed a path of $j$ sites has at most $2^j$ possible choices of a bad subset. From $j/2$ bad sites one can greedily pick at least $j/C_d$ with disjoint boxes, since $N/h=4$. Sum $O(q)8^j2^j\eps^{j/C_d}$ over $j\ge c q$.
+
+\page{10}{Disjoint paths and the order of the bound}
+Write $m'$ for the growing side length in Theorem 2, keeping the good scale $N$ fixed. In a plane parallel to the first two axes choose the leftmost grid column at first coordinate $-2N$ and the rightmost at least $2N$ beyond $\lfloor am'\rfloor$, with excess less than one spacing. Use all rows of a translate of the grid with second coordinate in $[2N,m'-2N]$. This is a fixed-aspect grid rectangle with $q$ of order $m'/N$.
+
+Each removed lattice edge can spoil at most a bounded number of good grid sites by invalidating their entire $N$-boxes. On the high-probability event of the preceding page, even after spoiling fewer than $c q$ sites a good left-right chain survives. Otherwise the dual path would have had fewer than half its sites good originally, after choosing $c$ small enough. The overlapping certificates give an allowed path from outside the left face to outside the right face. Trim from its last visit to the left face before first hitting the right face. It lies in the required rectangle in the first two coordinates and stays within $N$ of the plane in the other coordinates. This trimming uses the original local blocks at the faces and requires no boundary wiring.
+
+In dimension two this proves that the edge cut between the faces has size at least $c q$ except with probability $Ce^{-cq}$. The edge form of Menger's theorem on the split graph gives the required edge-disjoint paths. The level-$z$ paths survive at $P$.
+
+In dimension $d>2$ choose parallel planes with remaining coordinates spaced $2N+1$ apart, each at least $N$ from the boundary. This gives $J\asymp(m'/N)^{d-2}$ disjoint slabs with independent certificates. The probability that at least half fail is at most
+\[
+                   2^J(Ce^{-c q})^{J/2}\le C'e^{-c' (m')^{d-1}}.
+\]
+Otherwise the successful slabs together carry at least $c qJ/2$ edge-disjoint paths. Absorb the fixed scale into the constants. At $P=1$ use the straight coordinate lines. This proves Theorem 2. \hfill$\square$
+
+\lead{What is sharp} The number of edges in a transverse cut is $(m'+1)^{d-1}$, so the power in the path count is optimal. For some laws the failure exponent is also optimal along a subsequence. Assume $P<1$ and give positive weight to both of the following matchings. In directions 1 and 2 pair the two horizontal half-edges with the two vertical ones in either turning pattern. Pair all remaining directions straight. Along one interior column in direction 2, use alternating turns so the incoming left edges at heights $0,1$ are paired through their common vertical edge, likewise $2,3$ and so on. Do this at every remaining transverse coordinate. When $m'$ is odd all left edges at the column are accounted for in these disjoint returns. No crossing is possible. This event costs at most $C(m'+1)^{d-1}$ in negative log probability. Thus even absence of a single crossing can have probability at least $\exp(-C(m'+1)^{d-1})$.
+
+\page{11}{Conductance and earlier results}
+\lead{Corollary} Give every edge of the split box unit conductance and wire the two opposite faces separately. With the probability bound of Theorem 2 the effective conductance lies between $c n^{d-2}$ and $C n^{d-2}$. In particular, for fixed aspect ratio in two dimensions it stays bounded away from zero with high probability.
+
+Indeed, send equal fractions of a unit current along the $M_n$ edge-disjoint paths, erasing any cycles. Its energy is at most $|E_{\rm box}|/M_n^2\le C n^{2-d}$ on the stated event. The minimum energy of a unit flow is the effective resistance. Conversely a voltage dropping linearly in coordinate 1 from one face to the other has energy at most $C n^{d-2}$ and bounds conductance above. This concerns the full split network in the box. A limit theorem for the motion of a walker would need additional arguments.
+
+\lead{Comparison} In dimension two [1, Theorem 4] treats high junction density, the case without straight crossings, and sufficiently low density of turns. Its paragraph after the theorem asks about positive junction density. Theorem 1 covers the entire mixture of the three pairings. The full definition of a scatterer in [1] also allows immediate reversals. If all other sites reverse every ray, motion between junctions reduces to nearest-neighbour site percolation. For $p<1/(2d-1)$ a union bound over simple paths rules out an infinite component in that example.
+
+Bezuidenhout and Grimmett [7, Sections 2 and 4] prove a limit theorem under additional assumptions and use many crossings of auxiliary block systems. Shtengel and Chayes [8, Section II] give the same independent local connectivity model as switches with complete cross-links at loop weight one. Thus the model itself has precedent. The candidate contributions here are the uniform bound, the full range of matching laws and the quantitative box theorem.
+
+\small
+\noindent\textit{Provenance.} Mack Grenfell directed the project. OpenAI Codex developed the arguments, wrote the manuscript and ran finite checks. No human mathematical verification, independent peer review or priority is claimed.\par
+\refitem{1}{G. Grimmett, M. Menshikov and S. Volkov. \href{https://www.statslab.cam.ac.uk/~grg1000/papers/USmprf.pdf}{Random walks in random labyrinths}. \emph{Markov Processes and Related Fields} 2 (1996), 69--86.}
+\refitem{2}{G. Kozma and V. Sidoravicius. \href{https://arxiv.org/abs/1311.7437}{Lower bound for the escape probability in the Lorentz mirror model on the lattice}. arXiv:1311.7437.}
+\refitem{3}{R. O'Donnell, M. Saks, O. Schramm and R. Servedio. \href{https://arxiv.org/abs/cs/0508071}{Every decision tree has an influential variable}. arXiv:cs/0508071.}
+\refitem{4}{H. Duminil-Copin, A. Raoufi and V. Tassion. \href{https://arxiv.org/abs/1705.03104}{Sharp phase transition for the random-cluster and Potts models via decision trees}. arXiv:1705.03104, Section 3.}
+\refitem{5}{G. Grimmett, S. Janson and J. Norris. \href{https://arxiv.org/abs/1207.1780}{Influence in product spaces}. arXiv:1207.1780.}
+\refitem{6}{D. Contreras, S. Martineau and V. Tassion. \href{https://arxiv.org/abs/2107.06326}{Supercritical percolation on graphs of polynomial growth}. arXiv:2107.06326v3.}
+\refitem{7}{C. Bezuidenhout and G. Grimmett. \href{https://www.statslab.cam.ac.uk/~grg1000/papers/USbg6.pdf}{A central limit theorem for random walks in random labyrinths}. \emph{Ann. Inst. H. Poincaré Probab. Statist.} 35 (1999), 631--683.}
+\refitem{8}{K. Shtengel and L. Chayes. \href{https://arxiv.org/abs/cond-mat/0402615}{Vertex models and random labyrinths. Phase diagrams for ice-type vertex models}. arXiv:cond-mat/0402615.}
+\end{document}
