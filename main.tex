@@ -30,7 +30,7 @@
 \raggedbottom
 \thispagestyle{plain}
 {\fontsize{24}{27}\selectfont\bfseries Crossings in random labyrinths\par}
-{\large\color{ink}Junctions, random pairings and alternating planar tangles\par}
+{\large\color{ink}Random and adversarial pairing in fused tangles\par}
 {\small\color{sub}James Robert Brisbourne and Mack Grenfell\hfill 22 December 2026\par}
 
 At each site of $\ZZ^d$, $d\ge2$, independently join all $2d$ incident half-edges with probability $p$. Otherwise put a perfect matching on them, sampled independently from a common law $\pi$. A path can turn from one edge to another only within a single local block. In two dimensions there are four possible states.
@@ -51,9 +51,9 @@ In particular the infimum of the percolating parameters is zero. In dimension tw
 \]
 for all sufficiently large $n$. In particular, in a square, deleting fewer than $cn$ edges typically leaves a crossing. The paths can share sites.
 
-\lead{Scope} Sections 1--11 concern perfect matchings without reversals [1]. The unfused Lorentz mirror conjecture remains open here. Section 12 proves uniqueness. In Sections 13--17 the law can alternate. We determine the threshold without straight crossings, prove a sharp adversarial threshold even with crossings and give a quantitative obstruction for positive crossing density.
+\lead{Scope} Sections 1--11 concern perfect matchings without reversals [1]. The unfused Lorentz mirror conjecture remains open here. Section 12 proves uniqueness. In Sections 13--17 the law can alternate. We determine the threshold without straight crossings, prove a sharp adversarial threshold even with crossings and give a quantitative obstruction for positive crossing density. Sections 18--20 show that above half fusion, every completion has order $n$ edge-disjoint routes across a square, except on an exponentially unlikely event.
 
-{\small\color{sub}Second edition. AI-generated mathematics and text, with no human mathematical verification. See the final page for contributions and sources.\par}
+{\small\color{sub}Joint revision. AI-generated mathematics and text, with no human mathematical verification. See the final page for contributions and sources.\par}
 
 \page{1}{Parity and a decision tree}
 Write $B_n(x)=x+[-n,n]^d$ on the lattice, $B_n=B_n(0)$ and $S_n$ for the inner vertex boundary. Form a graph by splitting each site into its local blocks and retaining each lattice edge between its assigned blocks. Within a domain keep only the lattice edges with both endpoints there. Paths may revisit a projected site through different blocks. Two sets of sites are connected if the projection of one component meets both. Two connections meeting the same site need not concatenate.
@@ -274,9 +274,9 @@ Bezuidenhout and Grimmett [7, Sections 2 and 4] prove a limit theorem under addi
 
 \normalsize
 \page{12}{Uniqueness and the effect of dead ends}
-\lead{Theorem 3} In the model of Theorem 1 there is almost surely exactly one infinite component for every $p>0$. The same uniqueness conclusion, whenever there is percolation, holds for independent matching laws periodic under a full-rank group of translations, with the same positive junction probability.
+\lead{Theorem 3 (uniqueness)} In the model of Theorem 1 there is almost surely exactly one infinite component for every $p>0$. The same uniqueness conclusion, whenever there is percolation, holds for independent matching laws periodic under a full-rank group of translations, with the same positive junction probability.
 
-\lead{Proof} We adapt the argument of Burton and Keane [9]. Translation ergodicity makes the number of infinite components constant almost surely. Forcing every site in a connected box to be a junction merges all components meeting it. This modification has positive probability on any positive-probability event, since the outside projections have positive probability and the box is independent. It only adds connections. If the number were finite and at least two, some fixed box would meet all of them with positive probability, a contradiction.
+\lead{Proof} Bezuidenhout and Grimmett [7, Theorem 3.1] already proved uniqueness for the homogeneous model. We include the periodic extension by the method of Burton and Keane [9]. Translation ergodicity makes the number of infinite components constant almost surely. Forcing every site in a connected box to be a junction merges all components meeting it. This modification has positive probability on any positive-probability event, since the outside projections have positive probability and the box is independent. It only adds connections. If the number were finite and at least two, some fixed box would meet all of them with positive probability, a contradiction.
 
 If there were infinitely many, some box would meet at least three with positive probability. After forcing the box to junctions, the merged component has at least three infinite branches upon deletion of the box. Indeed an infinite simple ray in each original component has a tail outside, and the outside connections have not changed. Call such an all-junction box an encounter.
 
@@ -522,19 +522,201 @@ Since $0<2^{-71}x^4<x/2$ and $x\le1/2$, we have $1/4<a<1/2$ and $0<b=q<1/4$. The
 When $b=q=0$ the model is Manhattan pinball with turn probability $a$. Indeed, send a midpoint $(s,t)$ to $(i,j)=(s+t-1/2,s-t-1/2)$. Orient even rows east and odd rows west, even columns south and odd columns north. At even $i+j$ the $A$ pairs are south with west and north with east, and at odd $i+j$ they are south with east and north with west. Each joins an incoming edge to an outgoing one and makes the unique allowed turn. State $X$ goes straight. Li \hyperlink{diamond-D2}{[D2]} proved finiteness for $a>1/2-\eps$ for some $\eps>0$ in this special case. The proof here uses no pinball estimate.
 
 \endgroup
-\page{18}{Sources and contributions}
+\page{18}{Connections forced by the fused set}
+\label{sec:forced}
+Fix a set $J$ of fused bonds in the square lattice. A completion assigns
+$A,B$ or $X$ to every remaining bond. A corner $(v,f)$ joins a primal
+vertex to an incident face centre in the radial graph. Each primal bond
+$uv$ and its dual $fg$ give a diamond with sides $(u,f),(v,f),(v,g),(u,g)$.
+A rectangular patch consists of a rectangle of whole diamonds in radial
+grid coordinates. We retain all boundary sides as ports but make no
+connections outside the patch. The plane is also allowed.
+
+Two corners are \emph{forced together} if they belong to the same
+shape in every completion. The path witnessing this may depend on the
+completion. Write $J^*$ for the dual bonds corresponding to $J$.
+In a patch both bond graphs use only the diamonds in that patch, with
+isolated vertices retained.
+
+\medskip\noindent
+\textbf{Proposition (two extremal completions).}
+For any two corners in the patch or plane,
+\[
+ (v,f)\text{ and }(w,g)\text{ are forced together}
+ \ \Longleftrightarrow\ 
+ v\longleftrightarrow w\text{ in }J
+ \text{ and }f\longleftrightarrow g\text{ in }J^* .
+\]
+Thus it suffices to test the all-$A$ and all-$B$ completions.
+
+\begin{proof}
+With every free bond in state $A$, a strand can change its primal
+vertex only at a fusion. The all-$B$ completion gives the dual
+necessity.
+
+Fix any completion and colour each radial edge by the indicator of
+membership in the shape containing $(v,f)$. Around each diamond
+the four bits sum to zero in $\mathbb F_2$, since each local block has
+even size. Every finite cycle is a mod-two sum of diamond boundaries.
+Integrating the bits from a base point therefore gives a potential $h$
+on radial vertices, with colour
+\[
+                        c(u,z)=h(u)+h(z).
+\]
+At a fusion all four colours agree, so $h$ agrees across both diagonals.
+The two connections on the right imply $h(v)=h(w)$ and $h(f)=h(g)$.
+Thus $c(w,g)=c(v,f)=1$.
+\end{proof}
+
+\medskip\noindent
+\textbf{Corollary (the common infinite class).}
+Let $J$ be independent bond percolation of parameter $q>1/2$. Write $C$
+and $C^*$ for the respective infinite clusters of $J$ and $J^*$, and
+$\theta_{\rm b}(q)$ for the usual bond percolation probability. Almost
+surely the corners belonging to an infinite shape in every completion
+form exactly one infinite class of the forced relation, namely
+\[
+           \mathcal K=\{(v,f):v\in C,\ f\in C^*\}.
+\]
+Its density is at least $\theta_{\rm b}(q)^2$. For $q\le1/2$ the
+all-$A$ completion has only finite shapes almost surely.
+
+\begin{proof}
+Existence and uniqueness of the two bond clusters follow separately
+from Harris--Kesten [10,11] and Burton--Keane [9]. Both membership events for a
+fixed corner are increasing in the same bond variables, so Harris's
+inequality gives the lower bound. Translation ergodicity gives the
+density, applied to each corner orientation. The proposition forces all
+these corners together. If either endpoint lies in a finite cluster, the
+corresponding constant completion traps the corner over finitely many
+vertices. The same argument at and below criticality uses the absence of
+an infinite primal cluster.
+\end{proof}
+
+\page{19}{Many crossings against every completion}
+
+Here $q$ is the junction probability of Section 13. Use physical coordinates $(x,y)=(u+v-1/2,u-v-1/2)$ for a bond midpoint
+with primal coordinates $(u,v)$. The midpoints form $\mathbb Z^2$.
+A physical edge joins consecutive midpoints around a corner. Within
+$[0,n]^2$ keep only physical edges with both endpoints in the box,
+splitting each midpoint into its local blocks. Let $M_n(\omega)$ be
+the maximum number of edge-disjoint left--right paths. Sharing a
+midpoint is permitted.
+
+\medskip\noindent
+\textbf{Theorem 8 (robust adversarial crossings).}
+For every $q>1/2$ there are $c,C>0$ such that
+\[
+ \mathbb P_q\left(\min_{\omega\ {\rm completing}\ J} M_n(\omega)
+                 <cn\right)\le C e^{-cn}.
+\]
+For $q\le1/2$ the same minimum divided by $n$ tends to zero in
+probability. Above $1/2$, with the stated high probability the unit
+conductance network wired at the two faces has effective conductance
+bounded below by a positive constant simultaneously for all completions.
+
+\begin{proof}
+Fix a large integer $L$. For $(i,j)\in\mathbb Z^2$ centre a block at
+$L(i+j,i-j)$ in primal coordinates. A block is good if it has all four
+crossings below, using $J$ on the primal lattice and $J^*$ on the
+dual. Coordinates in the table are relative to the centre. Move each
+dual endpoint inward by $1/2$.
+\[
+\begin{array}{c|c|c|c}
+ &\text{direction}&\text{horizontal interval}&\text{vertical interval}\\ \hline
+ \text{primal}&\text{left--right}&[-2L,2L]&[-L,L]\\
+ \text{primal}&\text{top--bottom}&[-L,L]&[-3L,3L]\\
+ \text{dual}&\text{top--bottom}&[-L,L]&[-2L,2L]\\
+ \text{dual}&\text{left--right}&[-3L,3L]&[-L,L]
+\end{array}
+\]
+By planar duality a missing crossing entails a closed dual crossing in the other direction, up to the outer boundary bonds. Subcritical exponential decay [12] and a union bound over starting points give bad
+probability $\varepsilon_L\to0$. No independence between the two
+lattices is used.
+
+Choose these crossings with fixed tie breaking. The first and third
+must meet transversely, giving a distinguished fusion in the block.
+Neighbouring coarse centres differ by $(\pm L,\pm L)$ in primal
+coordinates. The second crossing meets the first crossing of its own
+block and of each good neighbour, since it spans the vertical range
+of each and its horizontal range lies inside each. The fourth crossing
+likewise meets the third crossing of its own block and of each good
+neighbour. Thus the distinguished fusions of adjacent good blocks are
+connected on both bond graphs.
+
+The physical square of radius $12L$ about $(2Li,2Lj)$ contains the
+diamonds of these paths for the block and its neighbours. Apply the
+proposition in that whole patch. The distinguished fusions are joined
+inside it in every completion. The boundary ports do not introduce any
+outside connections.
+
+Use coarse columns $-3$ through $\lceil n/(2L)\rceil+3$. Take rows $7$
+through $\lfloor n/(2L)\rfloor-7$. For large $n$ the number of rows
+$m$ is comparable to $n/L$. All patches stay between heights $0$ and
+$n$, and distinguished fusions in the extreme columns lie strictly
+beyond the respective vertical sides of the target.
+
+\page{20}{Surviving edge deletions}
+With probability at least $1-Ce^{-cm}$ every simple top--bottom coarse
+path using also diagonal steps contains at least $m/2$ good blocks.
+Indeed, a violating path on $k\ge m$ vertices has at least $k/2$ bad
+blocks. For a prescribed such subset one residue pair modulo $14$
+contains at least $k/(2\cdot14^2)$ of its members with disjoint
+patches. Sum the bounds
+\[
+             C m\,8^k\,2^k\,\varepsilon_L^{\,k/(2\cdot14^2)}
+\]
+over $k\ge m$, taking $L$ large and then fixed.
+
+Delete any set of physical edges and discard blocks whose patch
+contains either endpoint of any deleted edge. Each deletion discards
+at most $D=2\cdot13^2$ blocks. If fewer than $m/(2D)$ edges are
+deleted, a nearest-neighbour left--right chain of intact good blocks
+survives by square-grid site crossing duality. Apply the local result
+only in intact patches. Concatenate the routes through the distinguished
+fusions, and trim from the last visit to $x=0$ before the first hit
+of $x=n$ to that hit. Interior completions may be extended arbitrarily
+outside the box. This proves the cut bound simultaneously for every
+completion. Edge Menger in each split graph gives the path count.
+Sending equal fractions of a unit flow down simple edge-disjoint paths
+costs at most $2n(n+1)/M_n^2$ in energy, giving the conductance claim.
+
+For $q\le1/2$ choose the all-$A$ completion. Each crossing uses a first
+horizontal edge from $x=0$ to $x=1$ whose primal vertex belongs to a
+$J$-cluster of sup-radius at least $(n-1)/2$, by comparison with the
+final horizontal edge into $x=n$. These first edges are distinct for
+edge-disjoint paths. The expected number of qualifying edges is $o(n)$
+by absence of infinite critical clusters. Apply Markov's inequality.
+\end{proof}
+
+\medskip\noindent
+\textbf{Application to the alternating law.}
+For independent diamond states with probabilities $a,b,x,q$ the same
+linear crossing and conductance bounds hold if
+$\max(a,b)+x<1/2$. Use primal bonds in $B$ or $J$ and dual bonds
+in $A$ or $J$. Their respective densities are $1-a-x$ and $1-b-x$.
+Simultaneous openness forces a fusion, and the potential is constant
+across a primal $B$ diagonal and across a dual $A$ diagonal. This is
+exactly the sufficient direction of the local argument. Independence
+of disjoint patches is unchanged. The converse for the forced relation
+uses free choices on all unfused bonds and is not asserted for this law.
+
+
+\lead{What was verified} The accompanying Lean file \texttt{Universal.lean} verifies the potential identities on a grid, parity for local pairings and an abstract equivalence for colour tests. Interpreting the tests as connectivity and passing to the plane are written arguments. The program \texttt{enumerate.cpp} compares all completions on a three-by-three patch with the two extremal tests, including boundary ports. This finite calculation is independent of the proof.
+
+\page{21}{Sources and contributions}
 \lead{First edition} Sections 1--11 and the quantitative estimates of Theorems 1 and 2 come from Mack Grenfell's \href{https://hexagonmath.org/abs/2612.06074v1}{first edition} of this paper. James Robert Brisbourne independently obtained percolation for every positive junction density by a related parity and decision-tree argument in \hyperlink{diamond-D1}{[D1]}. We give the quantitative version once.
 
-\lead{Joint edition} Brisbourne's draft supplied the uniqueness and cut arguments, the alternating planar problem, the no-crossing threshold, the component count, the sharpness argument and the comparison in Section 17. The face parity proof in this edition handles adversarial straight crossings as well as turns. Section 17 reduces the local specification to six edges and gives a checkable walk description of all fifteen comparisons. No inference in this paper relies on simulation.
+\lead{Joint edition} Brisbourne's draft and subsequent research update [D1] give the alternating model, the counting and sharpness arguments, the two-colouring criterion, the adversarial threshold allowing straight crossings and the comparison behind Section 17. We give a common treatment, including the six-edge reduction. Sections 18--20 develop the colouring argument into a test for forced connections and a quantitative crossing bound simultaneous over all completions. No simulation is used to infer percolation.
 
-\lead{Method and checks} Brisbourne's draft reports substantial use of Claude (Anthropic). Grenfell directed the first edition using OpenAI Codex. Codex generated the mathematics and text of the first edition, prepared the joint revision and its additional arguments, and wrote the verification code. No human mathematical verification, peer review or priority is claimed. The accompanying \href{https://github.com/macklpgr/random-labyrinths/releases/tag/v2}{repository} includes finite tests and a Lean proof of the odd-cut arithmetic. The probabilistic and geometric arguments are written proofs.
+\lead{Method and checks} Brisbourne's draft reports substantial use of Claude (Anthropic). Grenfell directed the first edition using OpenAI Codex. Codex generated the mathematics and text of the first edition, prepared the joint revision and its additional arguments, and wrote the verification code. No human mathematical verification, peer review or priority is claimed. The accompanying \href{https://github.com/macklpgr/random-labyrinths/releases/tag/v3}{repository} includes finite tests and partial Lean checks of parity and potentials. The probabilistic and geometric arguments are written proofs.
 
 {\small James Robert Brisbourne \quad\href{https://orcid.org/0009-0002-7816-3865}{0009-0002-7816-3865}\\
 Mack Grenfell \quad\href{https://orcid.org/0009-0009-6690-5121}{0009-0009-6690-5121}\par}
 \smallskip
 \lead{Further references} References [1]--[8] follow Section 11.
 \small
-\refitem{D1}{\hypertarget{diamond-D1}{J. Brisbourne.} \emph{Random tangles with fused crossings}. Unpublished draft, December 2026, Theorem 11, Section 5 and Figure 3.}
+\refitem{D1}{\hypertarget{diamond-D1}{J. Brisbourne.} \emph{Random tangles with fused crossings}. Unpublished draft, December 2026, Theorem 11, Section 5 and Figure 3. See also the author's research update of 22 December 2026, Section 1.}
 \refitem{D2}{\hypertarget{diamond-D2}{L. Li.} \href{https://arxiv.org/abs/2006.10797}{On the Manhattan pinball problem}. arXiv:2006.10797v2.}
 \refitem{9}{\hypertarget{diamond-D4}{R. M. Burton and M. Keane.} Density and uniqueness in percolation. \emph{Comm. Math. Phys.} 121 (1989), 501--505.}
 \refitem{10}{\hypertarget{diamond-D3}{T. E. Harris.} A lower bound for the critical probability in a certain percolation process. \emph{Proc. Cambridge Philos. Soc.} 56 (1960), 13--20.}

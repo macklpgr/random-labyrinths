@@ -1,0 +1,4 @@
+'Fused.vertical' does not depend on any axioms
+'Fused.horizontal' depends on axioms: [propext, Quot.sound]
+'Fused.pairingParity' does not depend on any axioms
+'Fused.universal' depends on axioms: [propext]
