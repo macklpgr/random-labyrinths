@@ -1,0 +1,20 @@
+Six-edge substitution: 5 pairs, 6 cap choices, 16 extensions at w OK
+Manhattan turns and straight passages: all 4 parity classes OK
+Diamond: 25 interior vertices, 16 terminals, 64 cells and bonds OK
+ k   open   h-indices on arm    partition step
+ 1     35   [1]                  0 ->  1
+ 2     33   [2]                  1 ->  2
+ 3     31   [3]                  2 ->  3
+ 4     30   [3]                  3 ->  4
+ 5     30   [3, 4, 5]            4 ->  5
+ 6     28   [3, 4, 5]            5 ->  6
+ 7     26   [3, 6]               6 ->  7
+ 8     25   [7]                  7 ->  8
+ 9     25   [7, 8, 9]            8 ->  9
+10     23   [7, 10]              9 -> 10
+11     23   [11]                10 -> 11
+12     22   [11]                11 -> 12
+13     20   [12, 13]            12 -> 13
+14     18   [12, 13]            13 -> 14
+15     17   [14]                14 -> 15
+17 chain restrictions, thinning exponents, degree-64 bound and 2^-70 OK

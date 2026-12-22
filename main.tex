@@ -5,7 +5,7 @@
 \usepackage{microtype,amsmath,amssymb,amsthm,graphicx,xcolor,hyperref}
 \definecolor{ink}{HTML}{242424}
 \definecolor{sub}{HTML}{494949}
-\hypersetup{colorlinks=true,allcolors=ink,pdftitle={Crossings in random labyrinths},pdfauthor={Mack Grenfell}}
+\hypersetup{colorlinks=true,allcolors=ink,pdftitle={Crossings in random labyrinths},pdfauthor={James Robert Brisbourne and Mack Grenfell}}
 \pagestyle{myheadings}
 \markright{\small\color{sub}\sffamily Crossings in random labyrinths\hfill Preprint\qquad}
 \setlength{\parindent}{0pt}
@@ -30,8 +30,8 @@
 \raggedbottom
 \thispagestyle{plain}
 {\fontsize{24}{27}\selectfont\bfseries Crossings in random labyrinths\par}
-{\large\color{ink}Positive density of junctions among arbitrary random pairings\par}
-{\small\color{sub}Mack Grenfell\hfill 22 December 2026\par}
+{\large\color{ink}Junctions, random pairings and alternating planar tangles\par}
+{\small\color{sub}James Robert Brisbourne and Mack Grenfell\hfill 22 December 2026\par}
 
 At each site of $\ZZ^d$, $d\ge2$, independently join all $2d$ incident half-edges with probability $p$. Otherwise put a perfect matching on them, sampled independently from a common law $\pi$. A path can turn from one edge to another only within a single local block. In two dimensions there are four possible states.
 \begin{center}
@@ -51,9 +51,9 @@ In particular the infimum of the percolating parameters is zero. In dimension tw
 \]
 for all sufficiently large $n$. In particular, in a square, deleting fewer than $cn$ edges typically leaves a crossing. The paths can share sites.
 
-\lead{Scope} Theorem 1 concerns the perfect matchings in the model of Grimmett, Menshikov and Volkov [1]. Their more general scatterers can reverse a ray along its incoming edge. Such reversals destroy the parity argument. No claim is made about the unfused Lorentz mirror conjecture. Theorem 1 has a separate two-page proof. The longer argument for Theorem 2 adapts the strategy of Contreras, Martineau and Tassion [6] to local states without positive association.
+\lead{Scope} Sections 1--11 concern perfect matchings without reversals [1]. The unfused Lorentz mirror conjecture remains open here. Section 12 proves uniqueness. In Sections 13--17 the law can alternate. We determine the threshold without straight crossings, prove a sharp adversarial threshold even with crossings and give a quantitative obstruction for positive crossing density.
 
-{\small\color{sub}Working manuscript for independent checking. The model is a reconstruction. Priority and correctness have not been certified.\par}
+{\small\color{sub}Second edition. AI-generated mathematics and text, with no human mathematical verification. See the final page for contributions and sources.\par}
 
 \page{1}{Parity and a decision tree}
 Write $B_n(x)=x+[-n,n]^d$ on the lattice, $B_n=B_n(0)$ and $S_n$ for the inner vertex boundary. Form a graph by splitting each site into its local blocks and retaining each lattice edge between its assigned blocks. Within a domain keep only the lattice edges with both endpoints there. Paths may revisit a projected site through different blocks. Two sets of sites are connected if the projection of one component meets both. Two connections meeting the same site need not concatenate.
@@ -263,7 +263,6 @@ Indeed, send equal fractions of a unit current along the $M_n$ edge-disjoint pat
 Bezuidenhout and Grimmett [7, Sections 2 and 4] prove a limit theorem under additional assumptions and use many crossings of auxiliary block systems. Shtengel and Chayes [8, Section II] give the same independent local connectivity model as switches with complete cross-links at loop weight one. Thus the model itself has precedent. The candidate contributions here are the uniform bound, the full range of matching laws and the quantitative box theorem.
 
 \small
-\noindent\textit{Provenance.} Mack Grenfell directed the project. OpenAI Codex developed the arguments, wrote the manuscript and ran finite checks. No human mathematical verification, independent peer review or priority is claimed.\par
 \refitem{1}{G. Grimmett, M. Menshikov and S. Volkov. \href{https://www.statslab.cam.ac.uk/~grg1000/papers/USmprf.pdf}{Random walks in random labyrinths}. \emph{Markov Processes and Related Fields} 2 (1996), 69--86.}
 \refitem{2}{G. Kozma and V. Sidoravicius. \href{https://arxiv.org/abs/1311.7437}{Lower bound for the escape probability in the Lorentz mirror model on the lattice}. arXiv:1311.7437.}
 \refitem{3}{R. O'Donnell, M. Saks, O. Schramm and R. Servedio. \href{https://arxiv.org/abs/cs/0508071}{Every decision tree has an influential variable}. arXiv:cs/0508071.}
@@ -272,4 +271,275 @@ Bezuidenhout and Grimmett [7, Sections 2 and 4] prove a limit theorem under addi
 \refitem{6}{D. Contreras, S. Martineau and V. Tassion. \href{https://arxiv.org/abs/2107.06326}{Supercritical percolation on graphs of polynomial growth}. arXiv:2107.06326v3.}
 \refitem{7}{C. Bezuidenhout and G. Grimmett. \href{https://www.statslab.cam.ac.uk/~grg1000/papers/USbg6.pdf}{A central limit theorem for random walks in random labyrinths}. \emph{Ann. Inst. H. Poincaré Probab. Statist.} 35 (1999), 631--683.}
 \refitem{8}{K. Shtengel and L. Chayes. \href{https://arxiv.org/abs/cond-mat/0402615}{Vertex models and random labyrinths. Phase diagrams for ice-type vertex models}. arXiv:cond-mat/0402615.}
+
+\normalsize
+\page{12}{Uniqueness and the effect of dead ends}
+\lead{Theorem 3} In the model of Theorem 1 there is almost surely exactly one infinite component for every $p>0$. The same uniqueness conclusion, whenever there is percolation, holds for independent matching laws periodic under a full-rank group of translations, with the same positive junction probability.
+
+\lead{Proof} We adapt the argument of Burton and Keane [9]. Translation ergodicity makes the number of infinite components constant almost surely. Forcing every site in a connected box to be a junction merges all components meeting it. This modification has positive probability on any positive-probability event, since the outside projections have positive probability and the box is independent. It only adds connections. If the number were finite and at least two, some fixed box would meet all of them with positive probability, a contradiction.
+
+If there were infinitely many, some box would meet at least three with positive probability. After forcing the box to junctions, the merged component has at least three infinite branches upon deletion of the box. Indeed an infinite simple ray in each original component has a tail outside, and the outside connections have not changed. Call such an all-junction box an encounter.
+
+Take disjoint translates of this box on a spaced period grid inside a much larger cube of side $L$. Truncate at the cube boundary leaving a separate leaf on each outgoing edge. Contract each encounter to a vertex, retaining the split graph elsewhere. Deleting an encounter vertex leaves at least three distinct components in its former component reaching boundary leaves. Contractions elsewhere cannot join them, since each other box contracted is connected without using the deleted box. Take a spanning tree in each component with leaves on the boundary and prune down to the minimal subtree joining its boundary leaves. Each encounter has degree at least three there, since the paths joining those three sets of leaves must pass through it. The forest has at most $O(L^{d-1})$ such vertices. The expected number of encounters is of order $L^d$, a contradiction. Existence in the common-law case follows from Theorem 1.\hfill$\square$
+
+\lead{Cuts} Suppose instead that independently each site is a junction with probability $p$, separates all ends with probability $\eps$, and otherwise pairs them. If $(2d-2)p<\eps$, every component is finite and the diameter at a fixed edge has an exponential tail. Trace simple paths in the split graph from either orientation of the edge. Stop branches that revisit a used block. At a previously visited site there is at most one continuation since a junction has only one block. Between fresh sites stop on a repeated block, so this deterministic part terminates. Conditional on the path history, the expected number of continuations at a fresh departure is at most
+$1-\eps-p+(2d-1)p<1$.
+Linearity over path histories bounds the expected number surviving $k$ fresh departures by twice this number to power $k$. Reaching distance $k+2$ needs at least $k$ fresh departures. This proves the estimate, and a countable union gives finiteness.
+
+\page{13}{The alternating planar model}
+The same local pictures can produce a different threshold if the turns alternate. Draw the square lattice and its dual. At each corner $(v,f)$, with $v$ incident to face $f$, draw one strand between the midpoints of the two bordering edges at $v$. These strands are edges of the medial square lattice. At a primal edge $uv$ separating faces $f,g$, join its four incident strands according to this table.
+\begin{center}
+\begin{tabular}{cll}
+State & Pairs or junction & Probability \\ \hline
+$A$ & $(u,f)(u,g)$ and $(v,f)(v,g)$ & $a$\\
+$B$ & $(u,f)(v,f)$ and $(u,g)(v,g)$ & $b$\\
+$X$ & $(u,f)(v,g)$ and $(u,g)(v,f)$ & $x$\\
+$J$ & all four together & $q$
+\end{tabular}
+\end{center}
+Choices are independent with $a+b+x+q=1$. Call a component of strands a shape. State $X$ lets strands cross without joining. The turns $A,B$ exchange their geometric roles on the two sublattices of midpoints. If $a=b$ the law is homogeneous and Theorems 1 and 3 apply with $p=q$. Theorem 3 gives uniqueness whenever $q>0$ and an infinite shape exists, even if $a\ne b$.
+
+\lead{Projection} Each shape projects to a connected set of primal vertices using only bonds outside $A$, and to a connected set of dual vertices using only bonds outside $B$. Indeed, a step changing the primal endpoint cannot be in $A$, and similarly for the face. Each vertex or face has just four corners. Hence if $\max(a,b)\ge1/2$, almost surely every shape is finite, including at equality, by critical finiteness for square-lattice bond percolation [10,11].
+
+\lead{Face parity lemma} In any assignment, suppose $v$ has an infinite primal path using $B,J$ and $f$ has an infinite dual path using $A,J$. Then the shape of $(v,f)$ is infinite.
+
+Suppose the shape were finite. In the unsplit medial grid its strands form a finite even edge set, including when both pairs at an $X$ are used. Decompose it into edge-disjoint simple cycles. Label each medial face by the parity of the number of these cycles surrounding its interior. Labels vanish outside a bounded set and flip across exactly the strands in the shape.
+
+The faces of the medial grid correspond to primal vertices and dual vertices. Across a $B$ bond the two primal labels agree. To compare them, pass across the two strands adjacent to one of the dual faces. As these strands are paired, there are either zero or two flips. An $A$ bond gives the dual equality and a junction gives both. Each assumed infinite path therefore has constant label zero. But the labels at $v,f$ must differ across the chosen strand.\hfill$\square$
+
+\page{14}{Thresholds with and without an adversary}
+\lead{Theorem 4} For independent states an infinite shape exists almost surely if
+\[
+                         \max(a,b)+x<1/2.
+\]
+When $x=0$ this is necessary and sufficient, equivalently $q>|a-b|$.
+
+Indeed the primal $B,J$ bonds have density $1-a-x$, and the dual $A,J$ bonds have density $1-b-x$. Each field separately is independent bond percolation above the critical value $1/2$ [10,11]. Both have infinite clusters almost surely. Some fixed box meets both with positive probability. Since $q>0$, we may force every edge in a slightly enlarged box to be a junction at positive probability, preserving both paths and connecting them to the two faces at a prescribed corner. The face parity lemma and ergodicity now give existence. This argument needs no independence between the primal and dual fields. The projection obstruction proves necessity for $x=0$.
+
+In particular an interior point of the percolating interval at $x=0$ remains percolating under a sufficiently small perturbation of the three probabilities $a,b,x$. If $x=0$ and $a,b<1/2$, the probability that a fixed corner has a finite shape of diameter at least $n$ is at most $Ce^{-cn}$. Indeed both projections have diameter at least $n-O(1)$ in common Euclidean coordinates, and the projection fields now coincide with those in the face parity lemma. At least one of the two root clusters must be finite. A finite cluster of this diameter has a surrounding circuit of dual closed bonds of at least this diameter up to a fixed error, by tracing its outer edge boundary. Such bonds have density below $1/2$. A circuit crossing a fixed ray from the root at distance $k$ has diameter at least $k-O(1)$ as well. Summing the subcritical diameter tail [12] at the possible intersections gives the bound.
+
+\lead{Theorem 5} Declare each bond a junction independently with probability $q$. After seeing the entire junction set an adversary may assign any of $A,B,X$ elsewhere. For $q>1/2$, almost surely some corner belongs to an infinite shape simultaneously for every assignment. For $q\le1/2$ there is a choice for which every shape is finite almost surely.
+
+For the first assertion use just the $J$ bonds in both lattices. The two infinite-arm events at a given corner are increasing in the same independent field, each with positive probability. Positive association [10] gives a positive probability of both, by taking limits of finite arm events. Ergodicity yields such a corner almost surely. The face parity lemma protects it even against the use of $X$. In the other direction, choose $A$ everywhere off the junctions. Then a shape projects into a primal junction cluster, almost surely finite.\hfill$\square$
+
+\page{15}{Counting the shapes}
+\lead{Theorem 6} Suppose $x=0$. Write $\kappa(t)=\EE[1/|C_t(0)|]$ for the mean cluster count per vertex in independent square-lattice bond percolation at density $t$, counting an infinite cluster with reciprocal zero. The limiting expected number of shapes per primal edge is
+\[
+                 \frac{\kappa(a)+\kappa(b)}{2}-q .
+\]
+In this formula turns are counted separately through $\kappa$. A junction contributes the linear correction.
+
+\lead{Finite identity} Take a planar square grid with $n$ by $n$ vertices, and its plane dual with one exterior vertex. Use its plane medial graph on the sphere, including the strands around the outer face. Let $s$ count shapes, $j$ count junctions, $k_B$ count components of primal $B$ bonds, and $k_A^*$ count components of dual $A$ bonds, including isolated vertices. Then
+\[
+                      s=k_B+k_A^*-j-1 .
+\]
+To see this, smooth the paired vertices and retain one degree-two mark on any vertexless loop. The drawing has $E-V=j$ by the degree sum. The complementary regions initially correspond to the primal and dual vertices of the unsmoothed medial picture. Smoothing $B$ opens a passage exactly between the opposite primal regions, smoothing $A$ exactly between the opposite dual regions. A junction opens neither. Thus the final face count is $k_B+k_A^*$. Euler's formula $V-E+F=1+s$ gives the identity.
+
+\lead{Limit} In a free finite box the sum of reciprocal cluster sizes is exactly the cluster count. Compare it with the sum of the reciprocal infinite-lattice sizes over box vertices, using the same interior bonds. Only clusters touching the boundary can be affected. Their number in the box is at most the number of boundary vertices, and each contributes an error at most one. The same estimate holds on the dual after removing the exterior vertex and its incident bonds, which changes the count by $O(n)$. There are $n^2$ primal vertices, $(n-1)^2+1$ dual vertices and $2n(n-1)$ primal edges. Take expectations in the finite identity and divide by $2n(n-1)$. Altering the way the boundary strands are closed changes the answer by $O(n)$ before division, since replacing any one local connection changes the component count by a bounded amount.\hfill$\square$
+
+\lead{At zero fusion} For any fixed common matching law the probability $\theta(p)$ in Theorem 1 is right-continuous at zero. It is increasing and is the infimum of the continuous finite escape probabilities. Thus all zero-fusion trajectories are finite almost surely exactly when $\theta(p)\to0$ as $p\downarrow0$, by countability and translation invariance.
+
+\page{16}{Sharpness for a fixed mixture}
+Fix $\alpha+\beta+\xi=1$ with nonnegative entries and take $(a,b,x)=(1-q)(\alpha,\beta,\xi)$. Couple by adding junctions. Let $q_c$ be the infimum of parameters with percolation. Theorem 5 gives $q_c\le1/2$. Above $q_c$ an infinite shape exists and is unique almost surely. Below $q_c$ a given shape has an exponential diameter tail. This last assertion needs proof because the pairing law can depend on the sublattice.
+
+Write $f_n^i$ for the escape probability to radius $n$ in the medial grid at a site of type $i=0,1$, $F_n=f_n^0+f_n^1$, $S_n=\sum_{k<n}F_k$, $F_0=2$. The exploration in Section 1 still decides either escape event. Its query probability at each site is at most $2S_n/n$, by bounding either local escape probability by their sum. The resampling estimate there applies at each site separately. Adding the inequalities of Section 2 gives, for $0<q<1$,
+\[
+          F_n'\ge \frac{n F_n(1-\max_i f_n^i)}{2(1-q)S_n}.
+\]
+Fix $0<u<v<q_c$. For all large $n$ the last numerator factor is at least $1/2$ uniformly on $[0,v]$. Thus $F_n'/n\ge F_n/(4S_n)\ge\frac14\log(S_{n+1}/S_n)$. Sum from a fixed large index through $N$ and integrate from $u$ to $v$. The left side is at most $\sum_{n\le N}F_n(v)/n=o(\log N)$. The right side is at least $(v-u)\log S_{N+1}(u)/4-O(1)$. Hence $S_n(u)=n^{o(1)}$.
+
+Given $0\le q<q_c$, choose $q<t<u<v<q_c$. Integrate the logarithmic derivative from $t$ to $u$ to get $F_n(t)\le 2\exp[-(u-t)n/(4S_n(u))]$. These bounds are summable. Integrate again from $q$ to $t$, now with uniformly bounded $S_n(t)$, to get exponential decay. Finite-volume continuity handles zero, and an arm from a fixed corner to at least half the diameter gives the assertion.
+
+Conversely, exponential decay at zero implies $q_c>0$. Tile the medial grid by even-sided $L$-boxes. Mark one if any site inside reaches distance $L$ using the surrounding three-by-three boxes. At zero its probability is $O(L^2e^{-cL})$, so by continuity it is below $8^{-10}$ for a fixed large $L$ and all small $q$. An infinite path yields arbitrarily long simple neighbouring paths of marked boxes from some box. Among $m$ distinct boxes at least $m/9$ have both coordinates equal modulo three, hence disjoint determining sets. A union bound over at most $8^m$ such paths rules this out. Thus $q_c=0$ when $\alpha=\beta$ by Theorem 1, and $q_c=|\alpha-\beta|/(1+|\alpha-\beta|)$ when $\xi=0$ by Theorem 4.
+
+\page{17}{A six-edge change for alternating tangles}
+\begingroup
+\normalsize
+\clubpenalty=10000
+\widowpenalty=10000
+\lead{Theorem 7 (Brisbourne)} Independently on each edge of $\ZZ^2$ choose one of $A,B,X,J$ with respective probabilities $a,b,x,q\ge0$, where $a+b+x+q=1$. In the alternating tangle of Section 13, if
+\[
+        x>0\qquad\text{and}\qquad
+        \max(a,b)\ge \tfrac12-2^{-70}x^4,
+\]
+then almost surely every shape is finite. This includes equality and allows $q=0$.
+
+The bound, the comparison by terminal partitions and the fifteen configurations are Brisbourne's \hyperlink{diamond-D1}{[D1, Theorem 11 and Figure 3]}. We reduce his eight specified edges to six and describe the configurations by walks that can be checked by hand.
+
+\lead{Corners and projection} A corner $(z,f)$ joins the midpoints of the two edges at vertex $z$ bordering face $f$. At an edge $yz$ with adjacent faces $f,g$, four corners meet. State $A$ pairs corners having the same vertex, $B$ pairs those having the same face, $X$ pairs those differing in both entries, and the junction $J$ joins all four. A shape is a connected component of corners.
+
+Swapping vertices and faces exchanges $A,B$ and fixes $X,J$, so assume $a\ge b$. Call a primal bond open unless it is in state $A$. Each step within a shape either fixes the vertex or follows an open bond. Since a vertex has just four corners, an infinite shape forces an infinite open cluster. Bonds are open independently with probability $p=1-a$. If $p\le1/2$, thresholding the same independent uniform marks at $p$ and $1/2$ embeds them in fair bonds, whose clusters are finite as proved below. It remains to treat
+\[
+                  0<p-\tfrac12\le 2^{-70}x^4.
+\]
+
+\lead{One square} Take $u=(4,-1)$, $v=(5,-1)$, $w=(4,0)$ and $w'=(5,0)$. Require $X$ on all four sides and $A$ on the two edges from $w'$ to the north and east. Leave both exterior edges at $w$ free. To \emph{fire}, change $uv,uw$ to $A$, deleting these two open bonds.
+
+\noindent\begin{minipage}[c]{.28\linewidth}
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(110,100)(-3,-2)
+\linethickness{1pt}
+\put(20,16){\line(1,0){48}}
+\put(20,64){\line(1,0){48}}
+\put(20,16){\line(0,1){48}}
+\put(68,16){\line(0,1){48}}
+\linethickness{.7pt}
+\multiput(68,65)(0,6){5}{\line(0,1){3}}
+\multiput(69,64)(6,0){5}{\line(1,0){3}}
+\multiput(20,16)(48,0){2}{\circle*{3.6}}
+\multiput(20,64)(48,0){2}{\circle*{3.6}}
+\put(68,94){\circle*{3}}
+\put(98,64){\circle*{3}}
+\put(15,11){\makebox(0,0)[tr]{$u$}}
+\put(73,11){\makebox(0,0)[tl]{$v$}}
+\put(15,69){\makebox(0,0)[br]{$w$}}
+\put(63,69){\makebox(0,0)[br]{$w'$}}
+\small\color{sub}
+\put(44,40){\makebox(0,0){$m$}}
+\put(44,4){\makebox(0,0){$B$}}
+\put(44,82){\makebox(0,0){$T$}}
+\put(5,40){\makebox(0,0){$L$}}
+\put(86,40){\makebox(0,0){$R$}}
+\put(86,82){\makebox(0,0){$G$}}
+\end{picture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.69\linewidth}
+Solid edges carry $X$ before firing and dashed edges carry $A$. Write $z_f$ for $(z,f)$, with faces labelled as drawn. In particular $B$ in a subscript denotes the bottom face. The two $A$ edges pair the two corners at each of their far ends in both states of the square. At $w'$ they give the passage $w'_R,w'_G,w'_T$. Tracing the remaining three pairs gives the following lists in order of traversal.
+\end{minipage}
+\[
+\begin{array}{c@{\qquad\qquad}c}
+ \text{Before firing} & \text{After firing} \\ \hline
+ u_B\;v_m\;w'_R\;w'_G\;w'_T\;w_m\;u_L & u_B\;u_m\;u_L \\
+ v_B\;u_m\;w_L & v_B\;v_m\;w'_R\;w'_G\;w'_T\;w_m\;w_L \\
+ v_R\;w'_m\;w_T & v_R\;w'_m\;w_T
+\end{array}
+\]
+This exhausts the boundary. All four edges at $w'$ are specified, while the two specified sides at each of $u,v,w$ expose two corners there. Including the four at the far ends gives ten, paired identically before and after firing regardless of the other states.
+
+\lead{Diamonds} Use coordinates $(r,d)=(s+t,s-t)$ for $(s,t)\in\ZZ^2$. Lattice points are exactly the integer pairs of equal parity. Each unit cell of the $(r,d)$ grid contains one bond, the diagonal with endpoints of equal coordinate parity. Cut the grid along multiples of eight in both coordinates. Each closed square of side eight gives a diamond of $64$ bonds, one per cell. The interiors are disjoint, and the only shared vertices are the \emph{terminals} on the cuts. There are $4^2+3^2=25$ interior vertices and $4(5-1)=16$ terminals per diamond, counting each corner once.
+
+Locate the six-edge change in the diamond $0\le r,d\le8$. Use its translates by $(8i,8j)$ in $(r,d)$ coordinates for all $i,j\in\ZZ$. All six edges have both endpoints strictly inside, including the far ends $(5,1),(6,0)$ in the original coordinates. Different copies share no corner because the two bonds incident to a corner have a common vertex.
+
+Call a corner internal if both its incident bonds belong to one fired copy. An infinite shape must have infinitely many noninternal corners. Otherwise the shape could meet only finitely many copies, since access is through an exposed corner and each copy is finite. Any finite path between noninternal corners can be rerouted through each fired copy by the displayed pairs. Thus simultaneous firing preserves an infinite shape whenever one exists. By projection the remaining open set, denoted by $\eta$, must then have an infinite cluster.
+
+\lead{The firing law} The \emph{pattern} in an open set requires the four sides open and the two other edges at $w'$ closed. Given all open indicators, closed edges are $A$ and the open edges are independently $X$ with probability $x/p$, since $p=b+x+q$. When the six states occur, fire with independent probability $p^4$. Given the indicators, the patterns thus fire independently with probability
+\[
+                         (x/p)^4 p^4=x^4.
+\]
+No other configuration of indicators can fire. This gives a description of $\eta$ using only independent density-$p$ bonds and one independent coin of bias $x^4$ per diamond.
+
+\lead{Fifteen terminal splits} The partition of the terminals records connections by open bonds within one diamond, including isolated terminals. Write $ij$ for the vertex $(i,j-4)$ in the original coordinates. In particular $u,v,w,w'$ read $43,53,44,54$. List the terminals clockwise from the left tip. Between $t_j$ and $t_{j+1}$ put their common interior neighbour $h_j$, for $1\le j\le15$.
+\[
+\begin{array}{c|*{16}{c}}
+ j   &1&2&3&4&5&6&7&8&9&10&11&12&13&14&15&16\\ \hline
+ t_j &04&15&26&37&48&57&66&75&84&73&62&51&40&31&22&13\\
+ h_j &14&25&36&47&47&56&65&74&74&63&52&41&41&32&23&{}
+\end{array}
+\]
+Let $\pi_i$ have singleton blocks $t_1,\ldots,t_i$ and one remaining block $\{t_{i+1},\ldots,t_{16}\}$ for $0\le i\le15$. For step $k$ we want the deletion of $uv,uw$ to take $\pi_{k-1}$ to $\pi_k$. Join the terminals after $t_k$ by a walk $S_k$. Start at $t_{k+1}$ and append $h_j,t_{j+1}$ for each $j=k+1,\ldots,15$ in order. Thus $S_{15}$ is just $t_{16}$. Repeated edges count once. Attach $w$ to this walk by $R_k$, and $u$ to $t_k$ by $P_k$. The tables give successive vertices, including the starting vertex. Membership in a walk refers to its vertices.
+\[
+\begin{array}{r|l|l}
+ k & R_k & \text{last vertex} \\ \hline
+ 1\text{--}9   &44\;54\;53\;63 & h_{10} \\
+ 10            &44\;54\;53\;52 & h_{11} \\
+ 11\text{--}14 &44\;54\;53\;63\;64\;65\;55\;45\;35\;25\;24\;23 & h_{15} \\
+ 15            &44\;54\;53\;63\;64\;65\;55\;45\;35\;25\;24\;14\;13 & t_{16}
+\end{array}
+\]
+For example, $S_9$ starts $73,63,62$, so $R_9$ joins it at $63$. The path $P_9$ ends $74,84$. Although $74$ occurs twice as $h_8=h_9$, neither occurrence belongs to $S_9$. The last column below includes both indices.
+\[
+\begin{array}{r|l|l}
+ k & P_k & \{j:h_j\in P_k\} \\ \hline
+ 1  &43\;33\;34\;24\;14\;04 &1\\
+ 2  &43\;33\;34\;35\;25\;15 &2\\
+ 3  &43\;33\;34\;35\;36\;26 &3\\
+ 4  &43\;33\;34\;35\;36\;37 &3\\
+ 5  &43\;33\;34\;35\;36\;46\;47\;48 &3,4,5\\
+ 6  &43\;33\;34\;35\;36\;46\;47\;57 &3,4,5\\
+ 7  &43\;33\;34\;35\;36\;46\;56\;66 &3,6\\
+ 8  &43\;33\;34\;35\;45\;55\;65\;75 &7\\
+ 9  &43\;33\;34\;35\;45\;55\;65\;64\;74\;84 &7,8,9\\
+ 10 &43\;33\;34\;35\;45\;55\;65\;64\;63\;73 &7,10\\
+ 11 &43\;42\;52\;62 &11\\
+ 12 &43\;42\;52\;51 &11\\
+ 13 &43\;42\;41\;40 &12,13\\
+ 14 &43\;42\;41\;31 &12,13\\
+ 15 &43\;42\;32\;22 &14
+\end{array}
+\]
+
+Open precisely the edges of $P_k,R_k,S_k$ together with $uv,uw$, as in \hyperlink{diamond-D1}{[D1, Figure~3]}. The vertices satisfy $|i-4|+|j-4|\le4$, the diamond condition, and each step changes one digit by one. All four square sides occur, since $R_k$ begins $44,54,53$. The only neighbours used at $54$ are $44,53$, so the two required exterior bonds are closed.
+
+The last vertex of $R_k$ belongs to $S_k$, and $R_k$ contains no terminal except its endpoint when $k=15$. The only terminal of $P_k$ is $t_k$. The last column for $P_k$ has no index greater than $k$, so $P_k$ misses $S_k$ even at the repeated neighbours of the tips. It also misses $R_k$. The first nine rows avoid $44,54,53,63$, and row 10 avoids $44,54,53,52$. For $k\ge11$ all vertices of $P_k$ apart from $43$ have second digit at most two, whereas $R_k$ avoids $43$ and stays at second digit at least three.
+
+Hence deletion leaves $t_k$ separate from the later terminals, all joined to one another. Earlier terminals are isolated. Restoring $uv,uw$ joins the two pieces since $u\in P_k$ and $v,w\in R_k$. The partitions are therefore $\pi_{k-1}$ before and $\pi_k$ after deletion.
+
+\lead{Comparison in a diamond} Finer partitions are smaller. An upper set is closed under merging blocks. Let $\mu$ be the partition law for fair bonds and $\nu_r$ the law for independent density-$r$ bonds followed by deletion of $uv,uw$ on the pattern with probability $x^4$. Thus $\eta$ gives $\nu_p$, and $\nu_{1/2}$ uses the same coin even if $x>1/2$.
+
+For the empty and full sets the comparison is trivial. Take any nonempty proper upper set $U$. It contains the coarsest partition $\pi_0$ and excludes the finest $\pi_{15}$. Taking the first index $k$ with $\pi_k\notin U$ gives $\pi_{k-1}\in U$. Deleting edges can only refine a partition, so it cannot bring a configuration into $U$. At density $1/2$ the exact set just constructed has probability $2^{-64}$ and leaves $U$ on heads. Consequently
+\[
+                    \nu_{1/2}(U)\le\mu(U)-2^{-64}x^4 .
+\]
+Use the same $64$ independent uniform marks for the two starting densities, opening below the respective thresholds, and the same independent coin. Outputs can differ only if some mark lies between $1/2$ and $p$, an event of probability at most $64(p-1/2)$ by the union bound. This argument requires no monotonicity of the firing rule. Hence
+\[
+ \nu_p(U)\le \nu_{1/2}(U)+64(p-\tfrac12)
+ \le \mu(U)-2^{-64}x^4+64\cdot 2^{-70}x^4=\mu(U).
+\]
+
+\lead{From terminals to the lattice} Fix a terminal $t$ and an integer $n\ge1$. In the first $m$ diamonds of an enumeration, consider the event that $t$ connects to a terminal outside $[-n,n]^2$. Paths split at shared terminals and the pieces concatenate there, so the partitions determine the event. With all other partitions fixed it is an upper set in each coordinate. Independence lets us replace $\nu_p$ by $\mu$ one diamond at a time without decreasing its probability.
+
+As $m\to\infty$ the events increase to the full-lattice connection event, since every connecting path can be taken finite. Letting $n\to\infty$ bounds the probability that $t$ reaches infinitely many terminals in $\eta$ by the corresponding probability for fair bonds. This is zero by the fact proved next. A cluster with finitely many terminals is finite. Removing them leaves finitely many pieces by bounded degree, each confined to one diamond. Take a countable union over $t$ and apply the projection after firing.
+
+\lead{Why fair bonds have only finite clusters} We give the argument for Harris's theorem \hyperlink{diamond-D3}{[10]}, using the counting argument of Burton and Keane \hyperlink{diamond-D4}{[9]} and Zhang's planar argument as in \hyperlink{diamond-D5}{[12]}. Declare a dual bond open exactly when the primal bond it crosses is closed. Each field separately consists of independent fair bonds.
+
+The number of infinite primal clusters is almost surely constant. Indeed, approximate any translation-invariant event $E$ in probability by events $E_j$ on finitely many bonds. Each $E_j$ has a distant independent translate also approximating $E$. Their intersection then approximates $E$, giving $\PP(E)=\lim_j\PP(E_j)^2=\PP(E)^2$. Prescribing finitely many bonds on an event of positive probability gives a set of outcomes of positive probability, since the projection onto the other coordinates has positive measure and every prescription has positive probability independently of them.
+
+If this constant were finite and greater than one, some square would meet all infinite clusters with positive probability. Opening all internal bonds merges them and joins only finitely many other clusters, contradicting constancy.
+
+If there were infinitely many, some fixed square would meet three distinct infinite clusters with positive probability. Open all its internal bonds. We now have, with positive probability, a connected square whose removal from its cluster leaves at least three infinite components. Indeed each of the three old clusters has an infinite tail outside the square, and no exterior bond was changed. Call such a square an encounter.
+
+Take disjoint translates strictly inside $[-N,N]^2$ on a grid of fixed integer spacing, with $N$ a large integer. Contract each encounter in the open graph restricted to the large square. Deleting its contracted vertex separates at least three branches reaching the large boundary, by following the three tails up to first contact with that boundary. Contracting other connected squares cannot reconnect the branches. In each component meeting the boundary take a spanning tree and prune to the minimal subtree joining its boundary vertices. Every encounter still has degree at least three, one edge towards each separated branch. All leaves lie on the boundary. A tree with at least two vertices has $2+\sum_{\deg v\ge3}(\deg v-2)$ leaves by summing degrees. Thus the number of encounters is at most $8N$, whereas its expectation grows as a positive constant times $N^2$ by translation invariance. Thus there is at most one infinite cluster. The dual field has the same law up to translation.
+
+Suppose the primal field percolates with positive probability. Then both fields percolate almost surely. In each field the graph induced by the vertices outside a fixed square has at most one infinite cluster almost surely. Otherwise closing all bonds incident to vertices inside would contradict uniqueness.
+
+For the square $[-n-1/4,n+1/4]^2$ with integer $n\ge1$, say a side has an arm if an open bond exits through that side from inside and continues along an infinite simple path outside. In either field the probability of no arms tends to zero. Indeed the square eventually meets an infinite cluster, and a simple ray from inside has a last exit. Such rays exist by repeatedly choosing a continuation admitting arbitrarily long simple paths, using finite degree.
+
+By rotation the four probabilities of missing a side in a given field are equal, say to $z_n$. The four absence events are decreasing in that field, so
+\[
+                    z_n^4\le \PP(\text{no side has an arm})\longrightarrow0.
+\]
+For completeness, two decreasing indicators on finitely many independent fair bits have nonnegative covariance. Condition on the last bit and induct on the others. The covariance of the conditional means is one quarter of the product of their changes, hence nonnegative. Iterate for intersections, then take limits from arms reaching finite distances, using finite degree again.
+
+By a union bound, for large $n$ there is positive probability of primal arms east and west and dual arms north and south. Exterior uniqueness in each field joins the two corresponding exit points by a simple arc outside the square, except for its endpoints. The sides avoid lattice vertices of both kinds and no exit is at a corner. The closed exterior with infinity added is a disk, so two arcs joining alternating boundary points must meet by the Jordan curve theorem. A primal and a dual open arc cannot meet, by the definition of dual openness. This contradiction proves the fair-bond assertion. \hfill$\square$
+
+\lead{Range and precedent} For every $0<x\le1/2$, put
+\[
+              a=\tfrac12-2^{-71}x^4,\qquad b=q=(1-a-x)/2 .
+\]
+Since $0<2^{-71}x^4<x/2$ and $x\le1/2$, we have $1/4<a<1/2$ and $0<b=q<1/4$. The theorem applies. This gives examples with arbitrarily small $x>0$, both turn probabilities below $1/2$, positive junction probability and almost surely only finite shapes.
+
+When $b=q=0$ the model is Manhattan pinball with turn probability $a$. Indeed, send a midpoint $(s,t)$ to $(i,j)=(s+t-1/2,s-t-1/2)$. Orient even rows east and odd rows west, even columns south and odd columns north. At even $i+j$ the $A$ pairs are south with west and north with east, and at odd $i+j$ they are south with east and north with west. Each joins an incoming edge to an outgoing one and makes the unique allowed turn. State $X$ goes straight. Li \hyperlink{diamond-D2}{[D2]} proved finiteness for $a>1/2-\eps$ for some $\eps>0$ in this special case. The proof here uses no pinball estimate.
+
+\endgroup
+\page{18}{Sources and contributions}
+\lead{First edition} Sections 1--11 and the quantitative estimates of Theorems 1 and 2 come from Mack Grenfell's \href{https://hexagonmath.org/abs/2612.06074v1}{first edition} of this paper. James Robert Brisbourne independently obtained percolation for every positive junction density by a related parity and decision-tree argument in \hyperlink{diamond-D1}{[D1]}. We give the quantitative version once.
+
+\lead{Joint edition} Brisbourne's draft supplied the uniqueness and cut arguments, the alternating planar problem, the no-crossing threshold, the component count, the sharpness argument and the comparison in Section 17. The face parity proof in this edition handles adversarial straight crossings as well as turns. Section 17 reduces the local specification to six edges and gives a checkable walk description of all fifteen comparisons. No inference in this paper relies on simulation.
+
+\lead{Method and checks} Brisbourne's draft reports substantial use of Claude (Anthropic). Grenfell directed the first edition using OpenAI Codex. Codex generated the mathematics and text of the first edition, prepared the joint revision and its additional arguments, and wrote the verification code. No human mathematical verification, peer review or priority is claimed. The accompanying \href{https://github.com/macklpgr/random-labyrinths/releases/tag/v2}{repository} includes finite tests and a Lean proof of the odd-cut arithmetic. The probabilistic and geometric arguments are written proofs.
+
+{\small James Robert Brisbourne \quad\href{https://orcid.org/0009-0002-7816-3865}{0009-0002-7816-3865}\\
+Mack Grenfell \quad\href{https://orcid.org/0009-0009-6690-5121}{0009-0009-6690-5121}\par}
+\smallskip
+\lead{Further references} References [1]--[8] follow Section 11.
+\small
+\refitem{D1}{\hypertarget{diamond-D1}{J. Brisbourne.} \emph{Random tangles with fused crossings}. Unpublished draft, December 2026, Theorem 11, Section 5 and Figure 3.}
+\refitem{D2}{\hypertarget{diamond-D2}{L. Li.} \href{https://arxiv.org/abs/2006.10797}{On the Manhattan pinball problem}. arXiv:2006.10797v2.}
+\refitem{9}{\hypertarget{diamond-D4}{R. M. Burton and M. Keane.} Density and uniqueness in percolation. \emph{Comm. Math. Phys.} 121 (1989), 501--505.}
+\refitem{10}{\hypertarget{diamond-D3}{T. E. Harris.} A lower bound for the critical probability in a certain percolation process. \emph{Proc. Cambridge Philos. Soc.} 56 (1960), 13--20.}
+\refitem{11}{H. Kesten. The critical probability of bond percolation on the square lattice equals $1/2$. \emph{Comm. Math. Phys.} 74 (1980), 41--59.}
+\refitem{12}{\hypertarget{diamond-D5}{G. Grimmett.} \emph{Percolation}. Second edition. Springer, 1999.}
+\par
+
 \end{document}
